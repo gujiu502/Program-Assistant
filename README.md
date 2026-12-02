@@ -1,16 +1,14 @@
-1）添加新按钮<br>
+# 程式助手 · 本機升級版
+來源：gujiu502/Program-Assistant 的公開 main 原始程式（基線 commit 30e40160d7e9ce9ad89560e1c7b0b59228b38fbd）。
 
-![Snipaste_2024-12-20_23-01-19](https://github.com/user-attachments/assets/b9f891e3-b373-4963-9bcf-15306f62859e)<br>
+## 執行
+Windows，Python 3.12，Pillow。以 PowerShell 執行 `python -m pip install Pillow`（若尚未安裝），然後 `python .\助手.py --data-dir .\my-shortcuts`。可指定一個舊版 apps.json/config.txt 的**備份副本**所在資料夾。程式不會自動讀取或搬動個人資料。
 
-2）输入名字 <br>
-![Snipaste_2024-12-20_23-03-28](https://github.com/user-attachments/assets/3e35a2fa-2986-4be8-9603-32f912477fa0)<br>
+## 升級
+依兩張 ImgGen 圖板重做原生視窗，含空白、清單、程式新增、刪除確認、剪貼簿匯入確認、無法啟動與背景設定。Windows 官方式檔案與資料夾選擇器維持原樣。新增/開啟/移除/匯入/匯出/背景使用文字加系統圖示。匯入先驗證格式再確認，且不會自動執行匯入的檔案；移除只移除一個捷徑，不會刪掉原始文件。支援工作資料夾預設值、明確的啟動和寫入錯誤；相容舊版五欄 JSON，持久化採原子替換。
 
-3）选择要运行的文件（.exe /.py /.bat /... <br>
+## 驗收
+`python -B -m unittest -v`：3 個測試通過。Windows 實際 Tk 視窗載入；驗證工具列圖示、空清單、開啟新增與背景設定、點擊開啟時正確分派、剪貼簿匯出、拒絕錯誤匯入、確認刪除及匯入後重開讀取。未在你的實際捷徑/設定上執行，也未執行真實第三方程式或製作 EXE。本包為可直接執行的 Python 程式碼。
 
-![Snipaste_2024-12-20_23-04-04](https://github.com/user-attachments/assets/6114d9bf-352d-4e8f-84d3-659597c94329)<br>
 
-4）选择要运行的环境（文件的根目录/快捷文件直接随便放就行）<br>
-
-5）结束！<br>
-
-![Snipaste_2024-12-20_23-11-27](https://github.com/user-attachments/assets/7a346a9a-41aa-4691-9ce8-42be845a019d)<br>
+設計稿位於 docs/ui。
